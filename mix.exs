@@ -8,7 +8,7 @@ defmodule MDEx.CLI.MixProject do
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
-      releases: [mdex_cli: [include_executables_for: [:unix]]]
+      releases: [mdex: [include_executables_for: [:unix]]]
     ]
   end
 

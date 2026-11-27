@@ -1,0 +1,20 @@
+[tools]
+erlang = "28.5.0.9"
+elixir = "1.20.5-otp-28"
+rust = { version = "1.99.0", targets = "wasm32-wasip1-threads" }
+"github:leandrocp/ampoule" = "0.1.16-mdex.1"
+
+[env]
+AMPOULE_RELEASES = "https://github.com/leandrocp/ampoule/releases/download"
+
+[tasks.setup]
+description = "Install the tools and dependencies to test and pack mdex"
+run = ["mise install", "mix deps.get", "ampoule setup"]
+
+[tasks.test]
+description = "Run the tests"
+run = "mix test"
+
+[tasks.release]
+description = "Pack mdex into a single binary for every target"
+run = "ampoule release --target aarch64-darwin --target x86_64-darwin --target aarch64-linux --target x86_64-linux"

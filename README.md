@@ -40,12 +40,15 @@ unsafe = true
 
 ## Building
 
-`mdex` is an Elixir app packed into a single binary with [ampoule](https://github.com/filipecabaco/ampoule):
+`mdex` is an Elixir app packed into a single binary with [ampoule](https://github.com/filipecabaco/ampoule). [mise](https://mise.jdx.dev) installs Erlang, Elixir, Rust and ampoule, then the dependencies, the wasi-sdk and the NIF kit:
 
 ```sh
-mix deps.get
-ampoule release
+mise run setup
+mise run test
+mise run release
 ```
+
+`mise run release` writes `_build/prod/ampoule/mdex-<target>` for macOS and Linux, on arm64 and x86_64. ampoule comes from [leandrocp/ampoule](https://github.com/leandrocp/ampoule) until the fixes mdex needs are released upstream.
 
 ## Benchmarks
 
