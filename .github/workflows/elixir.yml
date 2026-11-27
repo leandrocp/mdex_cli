@@ -1,0 +1,16 @@
+name: Elixir CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    uses: leandrocp/github-actions/.github/workflows/elixir-test.yml@main
+    with:
+      pairs: '[{"name": "OTP 27, Elixir 1.18", "elixir": "1.18", "otp": "27"}, {"name": "OTP 29.x, Elixir 1.20.x", "elixir": "1.20.x", "otp": "29.x"}]'
+
+  lint:
+    uses: leandrocp/github-actions/.github/workflows/elixir-lint.yml@main

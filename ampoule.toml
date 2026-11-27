@@ -1,0 +1,9 @@
+home = "host"
+main = "MDEx.CLI.main"
+
+[[mounts]]
+host = "$PWD"
+
+[[mounts]]
+host = "~/.config/mdex"
+create = true
