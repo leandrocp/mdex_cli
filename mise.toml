@@ -15,3 +15,7 @@ run = "mix test"
 [tasks.release]
 description = "Pack mdex into a single binary for every target"
 run = "ampoule release --target aarch64-darwin --target x86_64-darwin --target aarch64-linux --target x86_64-linux"
+
+[tasks.demo]
+description = "Record assets/demo.gif with the packed binary"
+run = "vhs assets/demo.tape"

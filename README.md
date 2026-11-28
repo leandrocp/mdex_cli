@@ -2,6 +2,8 @@
 
 Render Markdown in the terminal, or convert it to HTML, XML, JSON, CommonMark, Quill Delta or Slack mrkdwn, with [MDEx](https://github.com/leandrocp/mdex).
 
+![mdex rendering a Markdown file in the terminal](assets/demo.gif)
+
 ```sh
 mdex README.md
 mdex --to html --unsafe README.md -o README.html
@@ -49,6 +51,8 @@ mise run release
 ```
 
 `mise run release` writes `_build/prod/ampoule/mdex-<target>` for macOS and Linux, on arm64 and x86_64.
+
+`mise run demo` records `assets/demo.gif` from `assets/demo.tape` with the packed binary; it needs [VHS](https://github.com/charmbracelet/vhs).
 
 ## Benchmarks
 
