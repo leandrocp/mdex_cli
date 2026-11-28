@@ -7,3 +7,6 @@ host = "$PWD"
 [[mounts]]
 host = "~/.config/mdex"
 create = true
+
+[nifs.mdex_native]
+features = ["syntect"]

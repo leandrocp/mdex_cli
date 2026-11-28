@@ -48,7 +48,7 @@ mise run test
 mise run release
 ```
 
-`mise run release` writes `_build/prod/ampoule/mdex-<target>` for macOS and Linux, on arm64 and x86_64. ampoule comes from [leandrocp/ampoule](https://github.com/leandrocp/ampoule) until the fixes mdex needs are released upstream.
+`mise run release` writes `_build/prod/ampoule/mdex-<target>` for macOS and Linux, on arm64 and x86_64.
 
 ## Benchmarks
 
