@@ -254,15 +254,6 @@ defmodule MDEx.CLI.Terminal do
     separator = if list.tight, do: [], else: [[]]
     lines = blocks(item.nodes, width - marker_width, child_ctx, separator)
 
-    lines =
-      case {item, lines} do
-        {%MDEx.TaskItem{checked: true}, [first | rest]} ->
-          [Enum.map(first, fn {t, s} -> {t, Map.merge(s, %{strike: true, fg: :gray})} end) | rest]
-
-        _ ->
-          lines
-      end
-
     prefix(if(lines == [], do: [[]], else: lines), [marker], [{String.duplicate(" ", marker_width), %{}}])
   end
 

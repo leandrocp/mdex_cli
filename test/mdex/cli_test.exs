@@ -153,6 +153,15 @@ defmodule MDEx.CLITest do
       assert "│ ab │" in lines(out)
     end
 
+    test "a checked task keeps its text as written, only its marker changes" do
+      assert {:ok, out} = mdex(~w(--color), "- [x] done\n- [ ] todo\n\n~~gone~~\n")
+      assert [done, todo | _] = lines(out)
+
+      assert String.ends_with?(done, "✔ \e[0mdone")
+      assert String.ends_with?(todo, "☐ \e[0mtodo")
+      assert out =~ "\e[9mgone"
+    end
+
     test "escape codes, links and code colors only with --color and --hyperlinks" do
       markdown = "[mdex](https://mdex.dev)\n\n```elixir\nIO.puts(1)\n```\n"
 
