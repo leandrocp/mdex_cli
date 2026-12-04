@@ -2,6 +2,9 @@
 
 Render Markdown in the terminal, or convert it to HTML, XML, JSON, CommonMark, Quill Delta or Slack mrkdwn, with [MDEx](https://github.com/leandrocp/mdex).
 
+> [!WARNING]
+> mdex is still experimental: flags, config and output may change between releases.
+
 ![mdex rendering a Markdown file in the terminal](assets/demo.gif)
 
 ```sh
