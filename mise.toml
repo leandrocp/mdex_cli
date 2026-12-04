@@ -2,7 +2,7 @@
 erlang = "28.5.0.9"
 elixir = "1.20.5-otp-28"
 rust = { version = "1.99.0", targets = "wasm32-wasip1-threads" }
-"github:filipecabaco/ampoule" = "latest"
+"github:filipecabaco/ampoule" = "0.1.17"
 
 [tasks.setup]
 description = "Install the tools and dependencies to test and pack mdex"
