@@ -1,0 +1,103 @@
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    env:
+      MISE_DISABLE_TOOLS: erlang,elixir
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: erlef/setup-beam@v1.24.1
+        with:
+          otp-version: "28.5.0.9"
+          elixir-version: "1.20.5"
+
+      - uses: jdx/mise-action@v5.4.0
+
+      - run: mise run setup
+
+      - run: mise run release
+
+      - name: Package
+        run: |
+          mkdir dist
+          for bin in _build/prod/ampoule/mdex-*; do
+            target="${bin##*/mdex-}"
+            stage="$(mktemp -d)"
+            cp "$bin" "$stage/mdex"
+            tar -C "$stage" -czf "dist/mdex-$target.tar.gz" mdex
+            (cd dist && sha256sum "mdex-$target.tar.gz" > "mdex-$target.sha256")
+          done
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+
+  test:
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: aarch64-darwin, os: macos-latest }
+          - { target: x86_64-darwin, os: macos-15-intel }
+          - { target: aarch64-linux, os: ubuntu-24.04-arm }
+          - { target: x86_64-linux, os: ubuntu-latest }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: dist
+          path: dist
+
+      - name: Verify the checksum
+        working-directory: dist
+        run: shasum -a 256 -c "mdex-${{ matrix.target }}.sha256"
+
+      - name: Render Markdown
+        run: |
+          tar -xzf "dist/mdex-${{ matrix.target }}.tar.gz"
+          printf '# Hello\n' > hello.md
+          test "$(./mdex --to html hello.md)" = "<h1>Hello</h1>"
+          test "$(printf '**bold**\n' | ./mdex --to html)" = "<p><strong>bold</strong></p>"
+
+      - name: Match the tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          case "$(./mdex --version)" in
+            "mdex ${GITHUB_REF_NAME#v} "*) ;;
+            *) ./mdex --version; exit 1 ;;
+          esac
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      attestations: write
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: dist
+          path: dist
+
+      - uses: actions/attest-build-provenance@v4.2.2
+        with:
+          subject-path: dist/*
+
+      - uses: softprops/action-gh-release@v3.0.4
+        with:
+          files: dist/*
