@@ -1,0 +1,21 @@
+## Customize flags given to the VM: https://www.erlang.org/doc/man/erl.html
+## -mode/-name/-sname/-setcookie are configured via env vars, do not set them here
+
+## Increase number of concurrent ports/sockets
+##+Q 65536
+
+## Tweak GC to run more often
+##-env ERL_FULLSWEEP_AFTER 10
+
+## Enable deployment without epmd
+## (requires changing both vm.args and remote.vm.args)
+##-start_epmd false -erl_epmd_port 6789
+
+## mdex writes its result to stdout, so log events must never land there. OTP
+## prints events logged while the kernel boots (such as inet_parse's notice about
+## a malformed /etc/hosts line) straight to stdout, before any handler config
+## applies, so only warnings and errors are logged, and they go to stderr.
+## config/config.exs repeats this for Elixir's Logger, which resets both when
+## it starts.
+-kernel logger_level warning
+-kernel logger '[{handler,default,logger_std_h,#{config=>#{type=>standard_error}}}]'
