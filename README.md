@@ -17,7 +17,23 @@ In the terminal it draws tables, links (clickable where the terminal supports OS
 
 ## Install
 
-Download `mdex-<target>.tar.gz` for macOS or Linux, on arm64 or x86_64, from the [releases](https://github.com/leandrocp/mdex_cli/releases), check it against its `.sha256`, and put `mdex` on your `PATH`.
+On macOS or Linux, arm64 or x86_64:
+
+```sh
+curl -fsSL https://mdelixir.dev/install-cli.sh | sh
+```
+
+The script downloads the release for your machine, checks it against its `.sha256`, and installs `mdex` to `~/.local/bin`. Set `MDEX_INSTALL_DIR` to install elsewhere or `MDEX_VERSION=0.1.0` to pin a release.
+
+With [Homebrew](https://github.com/leandrocp/homebrew-mdex):
+
+```sh
+brew trust --tap leandrocp/mdex
+brew tap leandrocp/mdex
+brew install mdex
+```
+
+Or download `mdex-<target>.tar.gz` from the [releases](https://github.com/leandrocp/mdex_cli/releases), check it against its `.sha256`, and put `mdex` on your `PATH`.
 
 ## Options
 
