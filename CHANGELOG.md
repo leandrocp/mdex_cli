@@ -10,7 +10,6 @@
 
 ### Bug Fixes
 
-- Keep log events out of stdout
 - Keep log events out of stdout in [\#4](https://github.com/leandrocp/mdex_cli/pull/4)
 
 ### Documentation
