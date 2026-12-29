@@ -257,7 +257,7 @@ defmodule MDEx.CLI do
     |> Enum.join("\n")
   end
 
-  defp placeholder(:integer), do: "N"
+  defp placeholder({:in, %Range{}}), do: "N"
   defp placeholder({:in, values}), do: Enum.join(values, "|")
   defp placeholder(_), do: "STRING"
 

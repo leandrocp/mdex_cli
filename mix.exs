@@ -20,8 +20,8 @@ defmodule MDEx.CLI.MixProject do
 
   defp deps do
     [
-      {:mdex, "~> 0.15.2"},
-      {:mdex_native, "~> 0.3", override: true},
+      {:mdex, "~> 0.16.1"},
+      {:mdex_native, "~> 0.5.1"},
       {:toml, "~> 0.7"},
       {:yaml_elixir, "~> 2.11"}
     ]

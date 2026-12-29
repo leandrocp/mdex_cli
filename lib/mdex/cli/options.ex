@@ -52,7 +52,7 @@ defmodule MDEx.CLI.Options do
   defp switch_type(spec) do
     case spec[:type] do
       :boolean -> :boolean
-      :integer -> :integer
+      {:in, %Range{}} -> :integer
       :non_neg_integer -> :integer
       _ -> :string
     end
@@ -191,9 +191,9 @@ defmodule MDEx.CLI.Options do
   end
 
   defp cast(:boolean, v) when is_boolean(v), do: {:ok, v}
-  defp cast(:integer, v) when is_integer(v), do: {:ok, v}
-  defp cast({:or, [:string, nil]}, v) when is_binary(v), do: {:ok, v}
-  defp cast({:or, [:string, nil]}, v) when v in [nil, false], do: {:ok, nil}
+  defp cast({:in, %Range{} = range}, v), do: if(v in range, do: {:ok, v}, else: :error)
+  defp cast({:or, [nil, {:custom, _, :validate_utf8, _}]}, v) when is_binary(v), do: {:ok, v}
+  defp cast({:or, [nil, {:custom, _, :validate_utf8, _}]}, v) when v in [nil, false], do: {:ok, nil}
 
   defp cast({:in, allowed}, v) when is_binary(v) do
     case Enum.find(allowed, &(to_string(&1) == v)) do
@@ -205,8 +205,8 @@ defmodule MDEx.CLI.Options do
   defp cast(_, _), do: :error
 
   def describe(:boolean), do: "true or false"
-  def describe(:integer), do: "an integer"
-  def describe({:or, [:string, nil]}), do: "a string"
+  def describe({:in, %Range{first: first}}), do: "an integer, #{first} or more"
+  def describe({:or, [nil, {:custom, _, :validate_utf8, _}]}), do: "a string"
   def describe({:in, allowed}), do: Enum.join(allowed, ", ")
   def describe(other), do: inspect(other)
 
