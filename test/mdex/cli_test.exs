@@ -72,6 +72,23 @@ defmodule MDEx.CLITest do
       assert html =~ "<b>x</b>"
     end
 
+    test "a number option takes its value from --set" do
+      assert {:ok, wrapped} = mdex(~w(--to markdown --set render.width=20), String.duplicate("word ", 30))
+      assert length(lines(wrapped)) > 1
+      assert Enum.all?(lines(wrapped), &(String.length(&1) <= 20))
+    end
+
+    test "a number option refuses a value below its range" do
+      assert mdex(~w(--render-width -1)) == {:error, "invalid value -1 for render.width (expected an integer, 0 or more)"}
+    end
+
+    test "--list-options shows the value each option takes" do
+      assert {:ok, output} = mdex(~w(--list-options))
+      assert output =~ "--render-width=N "
+      assert output =~ "--header-ids=STRING "
+      assert output =~ "--list-style=dash|plus|star "
+    end
+
     test "a misspelled option suggests the closest one" do
       assert mdex(~w(--tabel)) == {:error, "unknown option --tabel, did you mean --table?"}
       assert mdex(~w(--set render.unsafee=true)) == {:error, "unknown option render.unsafee, did you mean render.unsafe?"}
