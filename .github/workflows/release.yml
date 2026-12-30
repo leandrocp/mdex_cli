@@ -12,5 +12,7 @@ permissions:
 jobs:
   release:
     uses: leandrocp/github-actions/.github/workflows/elixir-release.yml@main
+    with:
+      draft: true
     secrets:
       release_token: ${{ secrets.RELEASE_PLEASE_TOKEN }}

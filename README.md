@@ -75,7 +75,7 @@ mise run release
 
 `mise run release` writes `_build/prod/ampoule/mdex-<target>` for macOS and Linux, on arm64 and x86_64.
 
-Conventional commits on `main` keep a release pull request up to date with the next version and changelog. Merging it tags the release, and the publish workflow packs every target, runs each binary on its platform and attaches `mdex-<target>.tar.gz` with its `.sha256` and build attestation.
+Conventional commits on `main` keep a release pull request up to date with the next version and changelog. Merging it tags a draft release, and the publish workflow packs every target, runs each binary on its platform, attaches `mdex-<target>.tar.gz` with its `.sha256` and build attestation, and publishes the release.
 
 `mise run demo` records `assets/demo.gif` from `assets/demo.tape` with the packed binary; it needs [VHS](https://github.com/charmbracelet/vhs).
 
